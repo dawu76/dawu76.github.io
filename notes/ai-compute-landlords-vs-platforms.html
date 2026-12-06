@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Compute Landlords vs. Inference Platforms</title>
+<meta name="description" content="Neoclouds, Akamai, DigitalOcean and private inference platforms compared, with a headline map.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4f91'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --surface-2: #eef2f7; --border: #d6dde8;
+  --text: #16202d; --text-dim: #536175;
+  --accent: #1d4f91; --accent-soft: #e3ecf8;
+  --grey: #b9c0ca; --grey-2: #d9dee6;
+  --neg: #b03a2e; --neg-soft: #f8e5e2;
+  --pos: #2f6b4f; --pos-soft: #e2f0e8;
+  --amber: #a8570f; --amber-soft: #f8ecdf;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141d; --surface: #151d29; --surface-2: #1b2534; --border: #2a3648;
+    --text: #e3e9f1; --text-dim: #9aa8bb;
+    --accent: #74a8eb; --accent-soft: #1a2c45;
+    --grey: #4d5a6c; --grey-2: #2c3747;
+    --neg: #ee8a7d; --neg-soft: #3d1f1c;
+    --pos: #74c49a; --pos-soft: #183326;
+    --amber: #e3a660; --amber-soft: #3a2a19;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141d; --surface: #151d29; --surface-2: #1b2534; --border: #2a3648;
+  --text: #e3e9f1; --text-dim: #9aa8bb;
+  --accent: #74a8eb; --accent-soft: #1a2c45;
+  --grey: #4d5a6c; --grey-2: #2c3747;
+  --neg: #ee8a7d; --neg-soft: #3d1f1c;
+  --pos: #74c49a; --pos-soft: #183326;
+  --amber: #e3a660; --amber-soft: #3a2a19;
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; scroll-behavior: smooth; scroll-padding-top: 4rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif; line-height: 1.55; overflow-wrap: break-word; }
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1rem 4rem; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
+h1 { font-family: "IBM Plex Serif", Georgia, serif; font-size: 2.1rem; margin: 0 0 .6rem; }
+h2 { font-size: 1.45rem; margin: 0 0 .4rem; }
+h3 { font-size: 1.08rem; margin: 1.5rem 0 .5rem; }
+p { max-width: 70ch; margin: .5rem 0; }
+ul, ol { padding-left: 1.3rem; } li { margin: .25rem 0; }
+.mono, .num { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+.dim { color: var(--text-dim); } .small { font-size: .85rem; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header.top { padding: 2.2rem 0 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+.byline { color: var(--text-dim); font-size: .9rem; }
+.conf { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: .7rem; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase; padding: .1rem .45rem; border-radius: 3px;
+  background: var(--amber-soft); color: var(--amber); vertical-align: .1em; }
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border);
+  padding: .5rem 0; margin-bottom: 1.2rem; overflow-x: auto; white-space: nowrap; }
+nav.toc a { display: inline-block; margin-right: 1rem; font-size: .85rem; text-decoration: none; color: var(--text-dim); }
+nav.toc a:hover { color: var(--accent); }
+
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.3rem 1.3rem 1.1rem; margin: 0 0 1.2rem; }
+.lead { font-size: 1.05rem; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; margin: 1rem 0 .4rem; }
+.tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: .8rem .9rem; }
+.tile .big { font-family: "IBM Plex Mono", monospace; font-size: 1.6rem; font-weight: 600; color: var(--accent); line-height: 1.1; }
+.tile .lbl { font-size: .85rem; color: var(--text-dim); margin-top: .3rem; }
+
+.tbl { width: 100%; overflow-x: auto; margin: .6rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .55rem; border-bottom: 1px solid var(--border); }
+th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 600; border-top: 2px solid var(--border); }
+.pill { display: inline-block; font-size: .72rem; font-weight: 600; padding: .05rem .4rem; border-radius: 3px; white-space: nowrap; }
+.pill.neg { background: var(--neg-soft); color: var(--neg); }
+.pill.mix { background: var(--amber-soft); color: var(--amber); }
+.pill.pos { background: var(--pos-soft); color: var(--pos); }
+
+.chart { margin: 1rem 0 .4rem; }
+.chart-title { font-weight: 600; margin-bottom: .2rem; }
+.chart-sub { font-size: .82rem; color: var(--text-dim); margin-bottom: .7rem; }
+.grp { display: block; font-size: .72rem; }
+/* diverging bars */
+.drow { display: grid; grid-template-columns: 12rem 1fr; gap: .6rem; align-items: center; min-height: 2.1rem; }
+.dlab { font-size: .86rem; line-height: 1.2; }
+.dtrack { position: relative; height: 1.1rem; }
+.dzero { position: absolute; top: -.5rem; bottom: -.5rem; width: 1px; background: var(--text-dim); }
+.dbar { position: absolute; top: 0; height: 100%; border-radius: 2px; }
+.dbar.down { background: var(--grey); } .dbar.up { background: var(--accent); }
+.dval { position: absolute; top: -.05rem; font-size: .76rem; color: var(--text-dim); white-space: nowrap; }
+/* whiskers */
+.wrow { display: grid; grid-template-columns: 14rem 1fr; gap: .6rem; align-items: center; min-height: 3rem; }
+.wlab { font-size: .86rem; line-height: 1.2; }
+.wtrack { position: relative; height: 2.4rem; }
+.wline { position: absolute; top: .55rem; height: 3px; background: var(--grey); border-radius: 2px; }
+.wdot { position: absolute; top: .25rem; width: .8rem; height: .8rem; margin-left: -.4rem; border-radius: 50%; background: var(--accent); }
+.wv { position: absolute; top: 1.15rem; transform: translateX(-50%); font-size: .72rem; color: var(--text-dim); white-space: nowrap; }
+.wv.base { color: var(--accent); font-weight: 600; }
+/* tier bars */
+.trow { display: grid; grid-template-columns: 14rem 1fr; gap: .6rem; align-items: center; min-height: 2.6rem; }
+.tlab { font-size: .86rem; line-height: 1.2; }
+.ttrack { position: relative; height: 1.2rem; display: flex; }
+.seg { height: 100%; }
+.seg.uc { background: var(--accent); border-radius: 2px 0 0 2px; }
+.seg.ns { background: var(--grey-2); border: 1px solid var(--grey); border-left: 0; }
+.seg.kept { background: var(--grey); border-radius: 2px 0 0 2px; }
+.seg.lost { background: var(--neg); opacity: .75; }
+.tv { margin-left: .5rem; font-size: .76rem; color: var(--text-dim); white-space: nowrap; align-self: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .8rem; color: var(--text-dim); margin: .3rem 0 .6rem; }
+.sw { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; vertical-align: -.1em; margin-right: .3rem; }
+.formula { font-family: "IBM Plex Mono", monospace; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 6px; padding: .6rem .8rem; font-size: .88rem; overflow-x: auto; }
+.callout { border-left: 3px solid var(--amber); background: var(--amber-soft); padding: .6rem .9rem; border-radius: 0 6px 6px 0; margin: .8rem 0; }
+.levers { counter-reset: lv; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: .6rem; }
+.levers li { counter-increment: lv; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: .6rem .8rem .6rem 2.4rem; position: relative; margin: 0; font-size: .9rem; }
+.levers li::before { content: counter(lv); position: absolute; left: .8rem; top: .55rem; font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--accent); }
+ul.check { list-style: none; padding-left: 0; }
+ul.check li::before { content: "☐ "; color: var(--text-dim); }
+footer { font-size: .8rem; color: var(--text-dim); margin-top: 1.5rem; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.6rem; }
+  section { padding: 1rem .9rem; }
+  .drow, .wrow, .trow { grid-template-columns: 1fr; gap: .15rem; }
+  .drow { margin-bottom: .45rem; }
+  .wrow, .trow { margin-bottom: .5rem; }
+  .ttrack { padding-right: 0; }
+}
+.wl { font-family: ui-monospace, Menlo, monospace; font-size: 0.85em; }
+</style>
+
+
+<style>
+.toc { display:flex; flex-wrap:wrap; gap:.3rem .9rem; font-size:.88rem; margin:.6rem 0 1.4rem; }
+section.sec { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:1.1rem 1.2rem; margin:1rem 0; }
+section.sec > h2 { margin-top:0; }
+pre.code { background:var(--surface-2); border:1px solid var(--border); border-radius:4px; padding:.8rem; overflow-x:auto; font-size:.8rem; line-height:1.35; }
+sup.cite a { font-size:.7rem; text-decoration:none; font-family:"IBM Plex Mono",monospace; }
+.hrow { display:grid; grid-template-columns:15rem 1fr; gap:.6rem; align-items:center; min-height:1.9rem; }
+.hlab { font-size:.84rem; line-height:1.2; }
+.htrack { position:relative; height:1rem; background:var(--surface-2); border-radius:2px; }
+.hbar { position:absolute; left:0; top:0; height:100%; border-radius:2px; background:var(--accent); }
+.hbar.pess { background:var(--neg); } .hbar.now { background:var(--grey); } .hbar.bull { background:var(--pos); }
+.hval { position:absolute; top:-.1rem; z-index:1; background:var(--surface); padding:0 .2rem; font-size:.75rem; color:var(--text-dim); white-space:nowrap; font-family:"IBM Plex Mono",monospace; }
+.mark { position:absolute; top:-.3rem; bottom:-.3rem; width:2px; background:var(--text); }
+.tbl { overflow-x:auto; }
+p.takeaway { background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:4px; padding:.6rem .8rem; margin:1rem 0 .4rem; }
+@media (max-width:640px) { .hrow { grid-template-columns:1fr; gap:.15rem; margin-bottom:.45rem; } section.sec { padding:.9rem .8rem; } }
+</style>
+
+<style>
+/* --side-toc: sticky section rail on the left, as in the investment digests */
+.layout { display: grid; gap: 1.6rem; }
+main { min-width: 0; }
+nav.toc.side { position: static; border: 0; padding: 0; margin: 0 0 .4rem; background: none; white-space: normal; min-width: 0; }
+nav.toc.side ol { list-style: none; margin: 0; padding: 0 0 .4rem; display: flex; gap: .4rem; overflow-x: auto; }
+nav.toc.side li { margin: 0; }
+nav.toc.side a { display: block; margin: 0; text-decoration: none; color: var(--text-dim); font-size: .85rem; white-space: nowrap;
+  padding: .3rem .6rem; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); }
+nav.toc.side a:hover { color: var(--text); border-color: var(--accent); }
+nav.toc.side .n { font-family: "IBM Plex Mono", monospace; color: var(--accent); margin-right: .35rem; }
+nav.toc.side li.sub { display: none; }
+@media (min-width: 62rem) {
+  .layout { grid-template-columns: 14rem minmax(0, 1fr); }
+  nav.toc.side { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; }
+  nav.toc.side ol { flex-direction: column; overflow: visible; gap: .1rem; }
+  nav.toc.side a { white-space: normal; background: transparent; border: 0; border-left: 2px solid var(--border);
+    border-radius: 0; padding: .3rem .7rem; line-height: 1.35; }
+  nav.toc.side a:hover { border-left-color: var(--accent); }
+  nav.toc.side li.sub { display: block; }
+  nav.toc.side li.sub a { padding-left: 1.9rem; font-size: .78rem; }
+  html { scroll-padding-top: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>AI Compute Landlords vs. Inference Platforms</h1>
+  <p class="lead">Which AI-infrastructure companies gain or lose from a given buildout headline: GPU landlords (CoreWeave, Nebius), Akamai, DigitalOcean and the private inference platforms Baseten, Fireworks, Together and Modal, compared on users, customers, billing and who owns the GPUs.</p>
+  <div class="byline">Updated 2026-12-06 · <span class="conf">Confidence: medium</span> · Wiki page: <a href="ai-compute-landlords-vs-platforms.html" class="mono">ai-compute-landlords-vs-inference-platforms-20261206.md</a></div>
+</header>
+<div class="layout">
+<nav class="toc side" aria-label="Sections"><ol><li><a href="#bottom-line">Bottom line</a></li><li><a href="#1-four-business-models"><span class="n">1</span>Four business models</a></li><li><a href="#2-use-cases-users-and-customers"><span class="n">2</span>Use cases, users and customers</a></li><li><a href="#3-scale-and-pricing"><span class="n">3</span>Scale and pricing</a></li><li><a href="#4-what-each-category-needs-to-grow"><span class="n">4</span>What each category needs to grow</a></li><li><a href="#5-headline-map"><span class="n">5</span>Headline map</a></li><li><a href="#6-how-to-read-a-headline"><span class="n">6</span>How to read a headline</a></li><li><a href="#7-what-to-watch"><span class="n">7</span>What to watch</a></li><li><a href="#open-questions">Open questions</a></li><li class="sub"><a href="#related">Related</a></li></ol></nav>
+<main>
+<p><strong>As of December 6, 2026.</strong> Public figures come from Q3 2026 reports (DOCN Nov 3, AKAM Nov 5, CoreWeave Nov 10, Nebius Nov 12). Private-company figures are mostly Sacra estimates or company announcements relayed by third parties. None are audited. Each one is labeled.</p>
+<p><strong>Why this page exists:</strong> to read an AI-buildout headline and know which of these companies it helps or hurts. It updates <a class="xref" href="akam-vs-docn.html">akam-vs-docn-20261015</a>, which predates both Q3 reports.</p>
+<section class="sec" id="bottom-line"><h2>Bottom line</h2>
+
+<ul><li><strong>Ask who owns the GPUs.</strong> Neoclouds, $AKAM and $DOCN sell capacity, so scarcity and rising rental prices help them. Baseten, Fireworks and Modal rent most or all of their GPUs from other clouds, so scarcity raises their costs. Together does both.</li><li><strong>Ask who the end buyer is.</strong> Neoclouds and $AKAM&#x27;s big AI deals serve frontier labs and hyperscalers. The private platforms and $DOCN serve AI startups and software companies that mostly run open-weight models. A headline that moves usage from frontier models to open models shifts revenue from the first group to the second.</li><li><strong>Ask whether the revenue is contracted.</strong> Neocloud and $AKAM revenue sits in multi-year take-or-pay contracts, so price changes reach them only on new deals. $DOCN and the private platforms bill on usage, so price and volume changes show up within a quarter.</li><li><strong>The private companies trade only as read-throughs.</strong> Their growth shows up as revenue for the clouds they rent from, as funding headlines, and as demand data for open models.</li></ul>
+</section>
+<section class="sec" id="1-four-business-models"><h2>1. Four business models</h2>
+<p class="takeaway"><strong>Investor takeaway:</strong> the four layers differ in who funds the hardware. Landlords borrow to buy GPUs 12-36 months ahead of revenue, while the inference platforms rent theirs, so supply shocks hit the two groups in opposite directions.</p>
+<div class="tiles"><div class="tile"><div class="big">$132.5B</div><div class="lbl">CoreWeave backlog, Q3 2026</div></div><div class="tile"><div class="big">~$14B</div><div class="lbl">Akamai compute commitments, ~$13.3B from Anthropic</div></div><div class="tile"><div class="big">$376M</div><div class="lbl">DigitalOcean AI ARR, +288%</div></div><div class="tile"><div class="big">$1B+</div><div class="lbl">Run rate claimed by Fireworks and Modal</div></div></div>
+<div class="tbl"><table><thead><tr><th>Layer</th><th>Companies</th><th>What they sell</th><th>Who carries the risk</th></tr></thead><tbody><tr><td><strong>GPU landlords</strong></td><td>CoreWeave, Nebius (also Lambda, Crusoe, private)</td><td>Large clusters of owned GPUs, rented for years at a time</td><td>The landlord: debt-funded capex 12-36 months before revenue (<a class="xref" href="coreweave-credit.html">crwv-credit-squeeze-20261028</a>)</td></tr><tr><td><strong>Diversified incumbent</strong></td><td>$AKAM</td><td>Security and content delivery, plus a cloud compute line (CIS), mostly CPUs</td><td>Akamai: ~$5.5B of capex for one customer, funded by security cash flow and converts</td></tr><tr><td><strong>Developer cloud</strong></td><td>$DOCN</td><td>General cloud plus GPUs, inference APIs and agent hosting</td><td>DigitalOcean: ~180 MW leased ahead of contracted demand</td></tr><tr><td><strong>Inference platforms</strong></td><td>Baseten, Fireworks, Modal (Together is a hybrid)</td><td>Software that serves models fast and cheaply, billed per token or per second</td><td>Their customers&#x27; usage, and the GPU rent they pay to landlords</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="2-use-cases-users-and-customers"><h2>2. Use cases, users and customers</h2>
+
+<p class="takeaway"><strong>Investor takeaway:</strong> landlords and $AKAM sell to a few labs and hyperscalers (Anthropic is $13.3B of $AKAM&#x27;s ~$14B of compute commitments), while $DOCN and the platforms sell to many AI startups. Cursor, Cognition and Decagon buy from several platforms at once, so share can move quickly.</p>
+<div class="tbl"><table><thead><tr><th></th><th>Main use case</th><th>Typical user</th><th>Customer type</th><th>Named customers</th></tr></thead><tbody><tr><td><strong>CoreWeave</strong></td><td>Training and inference clusters</td><td>Infrastructure teams at labs and hyperscalers</td><td>Microsoft, OpenAI, Meta; ~10% of backlog from financial services</td><td>Microsoft, OpenAI, Meta, IBM</td></tr><tr><td><strong>Nebius</strong></td><td>Same, plus sovereign and enterprise clusters</td><td>Same</td><td>Microsoft and Meta ~45% of revenue (podcast figure, unverified)</td><td>Microsoft, Meta</td></tr><tr><td><strong>$AKAM</strong></td><td>Security, content delivery; CPU-heavy AI compute; latency-sensitive inference at the edge</td><td>Enterprise security and IT teams; AI lab infrastructure teams</td><td>Large regulated enterprises; Anthropic ($13.3B of ~$14B CIS commitments)</td><td>Anthropic</td></tr><tr><td><strong>$DOCN</strong></td><td>Simple cloud, open-model inference, agent sandboxes</td><td>Developers at startups and small software firms, and agents themselves</td><td>Top 25 customers 27% of revenue; none in the high single digits</td><td>Amplitude</td></tr><tr><td><strong>Baseten</strong></td><td>Production hosting of custom and fine-tuned models</td><td>ML engineers</td><td>AI-native companies and software firms; NDR above 400% (company)</td><td>Cursor, Notion, Abridge, Clay, Canva, Cognition, Coinbase, Datadog</td></tr><tr><td><strong>Fireworks</strong></td><td>Fast open-model APIs, fine-tuning, voice agents</td><td>App developers</td><td>AI startups, moving into enterprises</td><td>Cursor, Perplexity, Notion, Uber, DoorDash, Shopify</td></tr><tr><td><strong>Together</strong></td><td>Open-model APIs, plus rented GPU clusters for training</td><td>AI researchers and developers</td><td>AI startups; Saudi Arabia through Humain</td><td>Cursor, Cognition, Decagon</td></tr><tr><td><strong>Modal</strong></td><td>Serverless Python compute: inference, batch jobs, training, agent sandboxes</td><td>Python and ML developers</td><td>AI startups and tech companies</td><td>Lovable, Suno, Runway, Ramp, Decagon, Physical Intelligence</td></tr></tbody></table></div>
+<p>The &quot;typical user&quot; column is partly inference from the products, not stated by the companies. Cursor, Cognition and Decagon each buy from two or three of these platforms. Buyers spread usage across providers, so a category-wide headline lifts all of them while share moves between them.</p>
+</section>
+<section class="sec" id="3-scale-and-pricing"><h2>3. Scale and pricing</h2>
+
+<p class="takeaway"><strong>Investor takeaway:</strong> Fireworks and Modal both say they have passed a $1B run rate, close to $DOCN&#x27;s $1.285B of total ARR, at private valuations of $15.75-30B. Their gross margins (~45-50% where estimated) sit below $AKAM&#x27;s ~75% EBITDA target for ramped compute, because they pay rent to GPU owners.</p>
+<div class="tbl"><table><thead><tr><th></th><th>Revenue scale (date, basis)</th><th>Latest valuation</th><th>How it bills</th><th>Where its GPUs come from</th><th>Gross margin</th></tr></thead><tbody><tr><td><strong>CoreWeave</strong></td><td>Q3 revenue $3.66B (+168%); backlog $132.5B</td><td>Public</td><td>Multi-year take-or-pay; some 3-6 month deals</td><td>Owns; ~1.7 GW active, 4.6 GW contracted</td><td>n/a here</td></tr><tr><td><strong>Nebius</strong></td><td>Q3 revenue ~$981M; Sept ARR ~$6.4B (analyst figure)</td><td>Public</td><td>Contracts, many with 50-60% capex prepaid</td><td>Owns land and buildings</td><td>n/a here</td></tr><tr><td><strong>$AKAM</strong></td><td>Q3 CIS $109M (+34%); total $1.122B</td><td>Public</td><td>CIS on usage plus take-or-pay commitments</td><td>Owns, in third-party colocation</td><td>CIS ~75% EBITDA once ramped (company)</td></tr><tr><td><strong>$DOCN</strong></td><td>Q3 revenue $321M (+40%); AI ARR $376M (+288%)</td><td>Public</td><td>Usage-based and short-term contracts</td><td>Owns, in leased data centers</td><td>GAAP ~50%</td></tr><tr><td><strong>Baseten</strong></td><td>~$600M run rate, Mar 2026 (Sacra); &quot;tripled&quot; since June (company, no figure)</td><td>$30B (Series G, Dec 3)</td><td>Per GPU-minute; per token for model APIs</td><td>Rents from 15+ clouds</td><td>Not disclosed</td></tr><tr><td><strong>Fireworks</strong></td><td>$1B+ run rate, mid-2026 (company)</td><td>$17.5B (July); $30-40B talks reported, unconfirmed</td><td>Per token; per GPU-second for dedicated deployments</td><td>Mostly rents; Sacra unclear</td><td>~50% (Sacra), 60% target</td></tr><tr><td><strong>Together</strong></td><td>~$1B run rate, Feb 2026 (Sacra)</td><td>$8.3B (July)</td><td>Per token (~30-40% of revenue) and per GPU-hour clusters</td><td>Rented from CoreWeave and Lambda, moving to own sites; 250 MW with Humain</td><td>~45% (Sacra)</td></tr><tr><td><strong>Modal</strong></td><td>$1B+ run rate, Oct 2026 (company); sandboxes ~$300M</td><td>$15.75B (Oct)</td><td>Per second for GPU, CPU and memory; sandbox CPU ~3x standard</td><td>Rents from 20+ clouds</td><td>Not disclosed</td></tr></tbody></table></div>
+<div class="chart"><div class="chart-title">Latest private valuations</div><div class="chart-sub">Last priced round. Fireworks&#x27; reported $30-40B talks are unconfirmed and not shown.</div><div class="hrow"><div class="hlab">Baseten (Dec 2026)</div><div class="htrack"><div class="hbar " style="width:93.75%"></div><span class="hval" style="left:calc(93.75% + .4rem)">$30B</span></div></div><div class="hrow"><div class="hlab">Fireworks (Jul 2026)</div><div class="htrack"><div class="hbar " style="width:54.6875%"></div><span class="hval" style="left:calc(54.6875% + .4rem)">$17.5B</span></div></div><div class="hrow"><div class="hlab">Modal (Oct 2026)</div><div class="htrack"><div class="hbar " style="width:49.21875%"></div><span class="hval" style="left:calc(49.21875% + .4rem)">$15.75B</span></div></div><div class="hrow"><div class="hlab">Together (Jul 2026)</div><div class="htrack"><div class="hbar " style="width:25.937500000000004%"></div><span class="hval" style="left:calc(25.937500000000004% + .4rem)">$8.3B</span></div></div></div>
+<p>Third-party price snapshots for an H100-hour: Modal ~$3.95, Together cluster $1.76-3.99 depending on commitment length, Fireworks dedicated ~$7-8 after two increases in 2026. Treat these as directional; sources disagree.</p>
+</section>
+<section class="sec" id="4-what-each-category-needs-to-grow"><h2>4. What each category needs to grow</h2>
+
+<p class="takeaway"><strong>Investor takeaway:</strong> landlords need debt markets and on-time sites (CoreWeave paid $846M of Q3 interest on $3.66B of revenue). $AKAM needs delivery of what it has sold ($1.1-1.3B of 2027 compute revenue). $DOCN and the platforms need usage to keep rising.</p>
+<ul><li><strong>GPU landlords:</strong> new contracts with labs and hyperscalers, sites energized on time, and open debt markets. CoreWeave&#x27;s Q3 interest expense of $846M against $3.66B of revenue shows the funding dependence. Nebius cut 2026 revenue to the low end of $3.0-3.4B on a late New Jersey site, and plans $40-45B of capex in 2027 (reported).</li><li><strong>$AKAM:</strong> delivering capacity it has already sold. It guides 2027 CIS revenue to $1.1-1.3B, about double 2026, and total growth of 17-22%, with ~70-75% of the CIS ramp in H2 2027. About $30M of Q4 revenue slipped into 2027 on supply-chain and data-center delays. Pricing on recent deals is &quot;much higher&quot; than earlier in the year. The Anthropic contract has a price adjustment if component costs rise before ordering. Security ($622M a quarter, +9%) still pays for the build.</li><li><strong>$DOCN:</strong> more megawatts, higher yield per megawatt (~$18M of ARR per active MW, new deals above $20M), and agent usage. Management says demand &quot;far outstrip[s]&quot; supply. 2027 growth guidance rose to 60%+. RPO fell to $800M from $894M in June, so growth is coming from usage, not new long contracts. Open models are 88% of its tokens, and 90% of AI revenue comes from customers that also use core cloud.</li><li><strong>Inference platforms:</strong> token volume from AI startups and enterprises moving to open or fine-tuned models, minus GPU rent. Fireworks&#x27; enterprise token use rose 12x in six months, and DoorDash moved work to fine-tuned open models (<span class="wl">market-newsletter-digest-2026-11-23</span>). Baseten&#x27;s CEO forecasts ~$2T of inference spending by 2030 (<a class="xref" href="digest-2026-11-17.html">market-newsletter-digest-2026-11-17</a>). Modal&#x27;s sandboxes give it the most direct exposure to coding agents.</li></ul>
+</section>
+<section class="sec" id="5-headline-map"><h2>5. Headline map</h2>
+
+<p class="takeaway"><strong>Investor takeaway:</strong> most headlines split the group. Rising GPU prices help owners and hurt renters, and open-model wins help the platforms and $DOCN at the expense of lab-tied capacity. Credit stress hurts the debt-funded landlords first.</p>
+<p>Direction is this page&#x27;s judgment from the business models above. &quot;Landlords&quot; means CoreWeave and Nebius. &quot;Platforms&quot; means Baseten, Fireworks and Modal; Together sits between the two.</p>
+<div class="tbl"><table><thead><tr><th>Headline</th><th>Helps</th><th>Hurts or helps least</th><th>Why</th></tr></thead><tbody><tr><td><strong>Lab or hyperscaler signs a large compute lease</strong></td><td>The named landlord; $AKAM if named</td><td>Platforms, little effect</td><td>Contracted revenue for the supplier only</td></tr><tr><td><strong>Hyperscaler raises capex</strong></td><td>Landlords, if spending includes leased capacity</td><td>Landlords, if it builds its own supply</td><td>Owned hyperscaler capacity competes with neoclouds</td></tr><tr><td><strong>GPU rental prices rise / &quot;compute shortage&quot;</strong></td><td>$DOCN (prices reset within months); landlords with uncontracted capacity</td><td>Baseten, Fireworks, Modal</td><td>Platforms&#x27; cost of goods rises; they pass through with a lag</td></tr><tr><td><strong>GPU glut / rental prices fall</strong></td><td>Baseten, Fireworks, Modal</td><td>Landlords, $DOCN; Together&#x27;s owned fleet</td><td>Cheaper inputs for renters, lower renewal prices for owners</td></tr><tr><td><strong>Strong open-weight model released; companies move off frontier models</strong></td><td>Fireworks, Baseten, Together, $DOCN, Modal</td><td>$AKAM, landlords tied to one lab (only if that lab loses share)</td><td>Open models run on the platforms; frontier models run on lab-leased capacity</td></tr><tr><td><strong>Frontier lab cuts prices or ships a cheap small model</strong></td><td>Landlords and $AKAM, if lab usage jumps</td><td>Platforms, $DOCN</td><td>Narrows the cost gap that drives the move to open models</td></tr><tr><td><strong>AI agent usage surges</strong></td><td>Modal (sandboxes), $DOCN (agent runtime), $AKAM (CPU deal, agent sandbox), all platforms</td><td>Landlords benefit less directly</td><td>Agents use CPUs and short sandboxes as much as GPUs</td></tr><tr><td><strong>Credit tightens, rates rise, neocloud bonds fall</strong></td><td>None</td><td>CoreWeave most, then Nebius, $AKAM (needs ~$2-3B more debt), $DOCN (leases)</td><td>Landlords fund capex with debt; platforms are equity-funded</td></tr><tr><td><strong>Data-center power or permit delays</strong></td><td>Owners of running capacity (pricing power)</td><td>Owners of unfinished sites (Nebius, $DOCN, $AKAM slips); renters</td><td>Scarcity rewards what is already built</td></tr><tr><td><strong>Memory or component prices rise</strong></td><td>$AKAM is partly covered (~70% of parts secured, a price-adjustment clause)</td><td>Anyone still buying hardware; renters pay later</td><td>Raises capex per MW (DOCN: mid-$30Ms for GB300, ~$40M for Vera Rubin)</td></tr><tr><td><strong>AI startup funding boom or bust</strong></td><td>Platforms and $DOCN in a boom</td><td>Platforms first in a bust, then $DOCN</td><td>Their customers are venture-funded startups</td></tr><tr><td><strong>Bad news at Anthropic</strong></td><td>Open-model platforms, if users switch</td><td>$AKAM (most exposed); landlords with Anthropic deals (Lambda ~70% of backlog, podcast figure)</td><td>Concentrated contract exposure</td></tr><tr><td><strong>Bad news at OpenAI or Microsoft</strong></td><td>None of these</td><td>CoreWeave, Nebius</td><td>Top customers</td></tr><tr><td><strong>Sovereign AI deals</strong></td><td>Nebius, Together (Humain), $AKAM</td><td></td><td>Countries want national capacity</td></tr><tr><td><strong>Export rules tighten (Southeast Asia)</strong></td><td>US data-center owners</td><td>Offshore capacity</td><td>Morgan Stanley&#x27;s read (<span class="wl">bsm-why-are-ai-stocks-crashing-again-20261125</span>)</td></tr><tr><td><strong>Low-latency AI demand (voice, video, robotics)</strong></td><td>$AKAM (4,000+ points of presence), Fireworks and Together (voice agents)</td><td></td><td>Needs compute near users</td></tr><tr><td><strong>Major cyberattack</strong></td><td>$AKAM security</td><td></td><td>Unrelated to AI compute</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="6-how-to-read-a-headline"><h2>6. How to read a headline</h2>
+
+<p class="takeaway"><strong>Investor takeaway:</strong> three questions sort almost any headline: demand, supply or financing; frontier or open models; contracted or usage revenue.</p>
+<p>1. <strong>Is it about demand, supply or financing?</strong> Demand helps everyone. Supply tightness helps owners and hurts renters. Financing stress hurts the debt-funded landlords most. 2. <strong>Does the spending go to frontier labs or open models?</strong> Frontier spending flows to landlords and $AKAM. Open-model spending flows to the platforms and $DOCN. 3. <strong>Is the revenue already under contract?</strong> If so, a price change reaches the company only at renewal or on new deals.</p>
+</section>
+<section class="sec" id="7-what-to-watch"><h2>7. What to watch</h2>
+
+<p class="takeaway"><strong>Investor takeaway:</strong> February 2027 guidance from $DOCN, $AKAM and Nebius is the next hard data; Fireworks&#x27; reported round and Together&#x27;s Humain chips are the private-side markers.</p>
+<ul><li><strong>December 2026:</strong> Anthropic and OpenAI usage disclosures; Fireworks round (reported $30-40B talks); first Humain chips for Together (7,000 due by November, unconfirmed).</li><li><strong>February 2027:</strong> $DOCN and $AKAM FY2027 guidance details; Nebius&#x27;s replacement for ARR guidance (above $7B, per one analyst).</li><li><strong>H2 2027:</strong> Anthropic revenue ramps at $AKAM; $DOCN&#x27;s 2027 sites open.</li><li><strong>Any time:</strong> H100 and B200 rental index moves (<span class="wl">mm-trading-compute-like-oil-steve-hou-20261028</span>); CoreWeave bond prices as the credit gauge.</li></ul>
+</section>
+<section class="sec" id="open-questions"><h2>Open questions</h2>
+
+<ul><li>CoreWeave&#x27;s Q3 customer concentration: one filing analysis gives 30% and 24% for its top two customers while also saying none exceeds 25%. Unresolved.</li><li>Baseten has not given a revenue figure since Sacra&#x27;s March estimate.</li><li>Whether the platforms pass GPU price increases through fully. Fireworks raised dedicated GPU prices twice in 2026 (third-party reports).</li></ul>
+<h3 id="related">Related</h3>
+
+<ul><li><a class="xref" href="akam-vs-docn.html">akam-vs-docn-20261015</a>, <span class="wl">akam-3-investment-memo</span>, <span class="wl">docn-3-investment-memo</span></li><li><a class="xref" href="coreweave-credit.html">crwv-credit-squeeze-20261028</a>, <span class="wl">tip-nebius-nbis-bull-vs-bear-20261128</span></li><li><span class="wl">ai-capex-financing-risk-semianalysis-2026-10</span>, <a class="xref" href="spv-gpu-finance.html">spv-history-and-gpu-project-finance</a>, <span class="wl">ai-compute-commencement-wall-and-refinancing-trap</span></li></ul>
+</section>
+</main>
+</div>
+<p class="dim small">Analysis, not investment advice. Rendered from the wiki page; the Markdown is the source of record.</p>
+</div>
+</body>
+</html>
